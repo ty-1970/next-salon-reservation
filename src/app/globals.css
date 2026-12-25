@@ -88,3 +88,48 @@ body {
   color: #faf7f2;
   font-size: 14px;
 }
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.choice {
+  padding: 10px 18px;
+  border: 1px solid #d8cbb8;
+  border-radius: 999px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.choice.selected {
+  background: #b07d4f;
+  border-color: #b07d4f;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.choice:disabled {
+  background: #efe9df;
+  color: #a89c8c;
+  cursor: not-allowed;
+}
+
+input[type="date"] {
+  padding: 10px 14px;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.selection-summary {
+  margin-top: 32px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e8e0d4;
+  border-radius: 8px;
+}
