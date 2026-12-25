@@ -183,3 +183,18 @@ input[type="date"] {
   text-align: left;
   border-bottom: 1px solid #e8e0d4;
 }
+
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e8e0d4;
+  vertical-align: top;
+}
