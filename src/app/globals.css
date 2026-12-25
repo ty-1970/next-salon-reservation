@@ -133,3 +133,53 @@ input[type="date"] {
   border: 1px solid #e8e0d4;
   border-radius: 8px;
 }
+
+
+.form-label {
+  display: block;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.form-label input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.error {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.form-actions .button {
+  margin-top: 0;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.confirm-table {
+  border-collapse: collapse;
+  margin-bottom: 8px;
+}
+
+.confirm-table th,
+.confirm-table td {
+  padding: 10px 24px 10px 0;
+  text-align: left;
+  border-bottom: 1px solid #e8e0d4;
+}
