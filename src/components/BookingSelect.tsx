@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { menus, stylists, timeSlots } from "@/data/salon";
 import type { Booking } from "@/data/salon";
+import { loadBookings, saveBookings } from "@/lib/bookings";
 
 type Step = "select" | "input" | "confirm" | "done";
 
@@ -24,18 +25,38 @@ export default function BookingSelect() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [bookings, setBookings] = useState<Booking[]>([
-    {
-      id: "sample-1",
-      menuId: "cut",
-      stylistId: "sato",
-      date: todayString(),
-      time: "14:00",
-      name: "山田",
-      phone: "090-0000-0000",
-      email: "yamada@example.com",
-    },
-  ]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const saved = loadBookings();
+    if (saved === null) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setBookings([
+        {
+          id: "sample-1",
+          menuId: "cut",
+          stylistId: "sato",
+          date: todayString(),
+          time: "14:00",
+          name: "山田",
+          phone: "090-0000-0000",
+          email: "yamada@example.com",
+        },
+      ]);
+    } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setBookings(saved);
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (loaded) {
+      saveBookings(bookings);
+    }
+  }, [bookings, loaded]);
 
   function isBooked(slot: string) {
     return bookings.some(
