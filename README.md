@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# そらいろサロン 予約アプリ
 
-## Getting Started
+架空の美容室「そらいろサロン」の予約アプリです。Next.js / TypeScript の学習用ポートフォリオとして制作しました。
 
-First, run the development server:
+公開URL：https://next-salon-reservation.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## できること
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- メニュー・担当者・日付・時間を選んで予約（予約済みの枠は選択不可）
+- お客様情報の入力、確認画面、完了画面
+- 管理画面で予約一覧の確認とキャンセル
+- 予約データはブラウザの localStorage に保存され、再読み込み後も残ります
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 設計のポイント
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- 予約データはメニュー名・担当者名ではなく id（menuId / stylistId）で持ち、表示時に名前へ変換しています
+- 空き枠は「担当者・日付・時間の3つすべてが一致する予約があるか」で判定しています
+- 入力や選択に反応する部品はクライアントコンポーネント、ページの metadata はサーバー側の page.tsx に置いています
+- 保存まわりは `src/lib/bookings.ts` に切り出し、画面の部品から読み書きしています
 
-## Learn More
+## 使用技術
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js（App Router）/ TypeScript / 素のCSS
+- Vercel にデプロイ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 注意
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 学習用のデモです。実際の予約はできません
+- データは閲覧しているブラウザ内だけに保存され、他の人とは共有されません
+- 管理画面にログイン機能はありません（認証とデータベースは今後の課題です）
 
-## Deploy on Vercel
+## 今後の改善案
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- メニューの所要時間に応じた複数枠の予約
+- サーバーのデータベースへの保存と管理画面のログイン
+- キャンセルで空いた枠が分かる表示
